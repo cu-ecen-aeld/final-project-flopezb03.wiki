@@ -1,40 +1,53 @@
+
 # Overview
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
+In this project, a prototype IoT device will be developed to periodically collect environmental data (temperature and pressure) using a BMP280 sensor and display the measurements on an LCD screen. After each measurement, the device will send the collected data to a server.
 
+In a real-world scenario, this server would aggregate data from many devices and perform computationally intensive analysis. However, since this is not the main goal of the project, a laptop running a simple placeholder server application will be used instead.
+
+In addition to receiving data, the server will be able to send asynchronous instructions to the device. Upon receiving an instruction, the device will process it and perform the corresponding action.
+
+Finally, Mender will be integrated as an Over-The-Air (OTA) update mechanism to support future software updates on the device.
+
+## Block Diagram
+--Block Diagram Placeholder--
+## Goals
+- Use **Yocto** to build a custom Linux image for **Raspberry Pi 3B+**
+- Collect data from a **BMP280 environmental sensor**
+    - Use **I2C** communication to interface with the sensor
+- Display sensor data on an **LCD screen**
+    - Use **I2C** to communicate with a **PCF8574 I/O expander**
+    - The __PCF8574__ will interface with an **HD44780U display controller**, which drives an **LCD1602**
+- Control an **RGB LED**
+    - Use **GPIO** pins
+- Enable communication between the device and the server using **TCP/IP sockets**
+    - Use a **Wi-Fi** connection
+    - _(Stretch goal)_ Use **MQTT** instead of raw TCP/IP
+- Split the device software into **two separate applications**:
+    - One application for hardware interaction (sensor, LCD, and LED)
+    - One application for communication with the server
+    - Inter-process communication between the applications will be implemented using **Unix domain sockets**
+- Add **time synchronization** using **NTP**
+- _(Stretch goal)_ Integrate **Mender** as an **OTA software update system**
 # Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
-
+This project uses __Yocto__ as the build system.
 # Hardware Platform
-TBD: Mention hardware platform you plan to use. Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
-
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
-
+- __Raspberry Pi 3B+__
 # Open Source Projects Used
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+This project is built entirely on open source software. The system image is generated using the __Yocto Project__, which provides a flexible framework for building custom embedded Linux distributions.
 
+Several open source components are included in the image, such as __OpenSSH__ for secure remote access, __ConnMan__ for network management, __NTP__ for time synchronization, and __i2c-tools__ for debugging and interacting with I2C devices.
+
+The device software relies on __Linux kernel interfaces and headers__ to interact with hardware components such as GPIOs and I2C devices.  
+Additionally, __Mender__ is integrated as an open source solution to provide Over-The-Air (OTA) software update capabilities.
 # Previously Discussed Content
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
-
+This project builds upon topics previously covered in the course. It applies concepts related to building embedded Linux systems using the Yocto Project, as well as Linux system programming techniques, socket programming and multithreading. OTA software update mechanisms are also used.
 # New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
-
+Although OTA software update mechanisms have been previously discussed at a theoretical level, this project introduces their practical application with Mender.
 # Shared Material
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
-
+N/A
 # Source Code Organization
-TBD: Modify the content below:
+Yocto Repository will be hosted at [Yocto Repository](https://github.com/flopezb03/aesd-final-project-yocto)
 
-Buildroot or Yocto Repository will be hosted at [TBD]
-
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
-
-# Group Overview
-TBD: Fill in this section for group projects, delete it for individual projects
-
-## Team project members:
-TBD: list members. List high level role in the project for each member
-
+Device Applications Repository will be hosted in in a repository at [Apps Repository](https://github.com/flopezb03/aesd-final-project-apps)
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+[Project Schedule](https://github.com/users/flopezb03/projects/1)
