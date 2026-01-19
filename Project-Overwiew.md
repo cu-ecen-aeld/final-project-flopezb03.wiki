@@ -9,7 +9,7 @@ In addition to receiving data, the server will be able to send asynchronous inst
 Finally, Mender will be integrated as an Over-The-Air (OTA) update mechanism to support future software updates on the device.
 
 ## Block Diagram
---Block Diagram Placeholder--
+[[/images/block_diagram.png]]
 ## Goals
 - Use **Yocto** to build a custom Linux image for **Raspberry Pi 3B+**
 - Collect data from a **BMP280 environmental sensor**
