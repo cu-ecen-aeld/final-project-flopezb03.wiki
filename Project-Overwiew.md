@@ -50,4 +50,4 @@ Yocto Repository will be hosted at [Yocto Repository](https://github.com/flopezb
 
 Device Applications Repository will be hosted in in a repository at [Apps Repository](https://github.com/flopezb03/aesd-final-project-apps)
 # Schedule Page
-[Project Schedule](https://github.com/users/flopezb03/projects/1)
+[Project Schedule](https://github.com/users/flopezb03/projects/1/views/1?groupedBy%5BcolumnId%5D=252021242)
