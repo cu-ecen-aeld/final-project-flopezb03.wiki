@@ -2,7 +2,7 @@
 This page provide's an overview of flopezb contribution to the AESD Final Project
 
 # Video Outline
-See [Video](...)
+See [Video](https://youtu.be/KQiShI_tB7w)
 
 The video demonstrates:
 - Every 5 seconds (it should actually be every 60 seconds, but it was changed for the video), the LCD screen is updated with the newly acquired measurements.
